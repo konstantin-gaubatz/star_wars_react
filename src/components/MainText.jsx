@@ -1,31 +1,34 @@
 import styles from '../CSS/styles.module.css';
+import {baseUrl} from "../utils/constants.js";
+import {useEffect, useState} from "react";
 
 function MainText() {
-    return (
-        <p className={`${styles.farGalaxy} fs-2`}>
+    const [openingCrawl, setOpeningCrawl] = useState();
 
-            It is a period of civil war.
-            Rebel spaceships, striking
-            from a hidden base, have won
-            their first victory against
-            the evil Galactic Empire.
+    useEffect(() => {
+        const episode = Math.floor(Math.random() * 6) + 1;
+        fetch(`${baseUrl}/v1/films/${episode}`)
+            .then(response => response.json())
+            .then(data => setOpeningCrawl(data.opening_crawl))
+            .catch(() => setOpeningCrawl('Error on fetch opening crawl'))
+    }, [])
 
-            During the battle, Rebel
-            spies managed to steal secret
-            plans to the Empire's
-            ultimate weapon, the DEATH
-            STAR, an armored space
-            station with enough power
-            to destroy an entire planet.
+    if(openingCrawl) {
 
-            Pursued by the Empire's
-            sinister agents, Princess
-            Leia races home aboard her
-            starship, custodian of the
-            stolen plans that can save her
-            people and restore
-            freedom to the galaxy...</p>
-    );
+        return (
+            <p className={`${styles.farGalaxy} fs-2`}>
+                {openingCrawl}
+            </p>
+        );
+    } else {
+
+        return (
+            <p className={`${styles.farGalaxy} fs-2`}>
+                <span className={'spinner-border'}></span>
+                Loading...
+            </p>
+        )
+    }
 }
 
 export default MainText;

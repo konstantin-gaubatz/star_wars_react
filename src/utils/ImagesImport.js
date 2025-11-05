@@ -8,4 +8,4 @@ import fr7 from '../assets/friend7.jpg';
 import fr8 from '../assets/friend8.jpg';
 import fr9 from '../assets/friend9.jpg';
 
-export const allImages = [fr1, fr2, fr3, fr4, fr5, fr6, fr7,fr8,fr9,];
+export const allFriendImagesSrc = [fr1, fr2, fr3, fr4, fr5, fr6, fr7,fr8,fr9,];

@@ -1,6 +1,6 @@
-const NavItem = ({title}) => {
+const NavItem = ({title, changePage}) => {
     return (
-        <li className="nav-item btn btn-danger border border-warning">{title}</li>
+        <li onClick={()=> changePage(title)} className="nav-item btn btn-danger border border-warning">{title}</li>
     );
 };
 
