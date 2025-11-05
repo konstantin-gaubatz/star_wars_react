@@ -11,7 +11,7 @@ function MainText() {
             .then(response => response.json())
             .then(data => setOpeningCrawl(data.opening_crawl))
             .catch(() => setOpeningCrawl('Error on fetch opening crawl'))
-    }, [])
+    }, []);
 
     if(openingCrawl) {
 
@@ -27,7 +27,7 @@ function MainText() {
                 <span className={'spinner-border'}></span>
                 Loading...
             </p>
-        )
+        );
     }
 }
 

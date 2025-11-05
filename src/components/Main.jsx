@@ -4,11 +4,11 @@ import AboutMe from "./AboutMe.jsx";
 import StarWars from "./StarWars.jsx";
 import Contact from "./Contact.jsx";
 
-const Main = ({page}) => {
+const Main = ({page, lukeInfo}) => {
 
     switch (page) {
         case navItems[1]:
-            return <AboutMe/>;
+            return <AboutMe lukeInfo={lukeInfo}/>;
         case navItems[2]:
             return <StarWars/>;
         case navItems[3]:
