@@ -6,11 +6,21 @@ function MainText() {
     const [openingCrawl, setOpeningCrawl] = useState();
 
     useEffect(() => {
-        const episode = Math.floor(Math.random() * 6) + 1;
-        fetch(`${baseUrl}/v1/films/${episode}`)
-            .then(response => response.json())
-            .then(data => setOpeningCrawl(data.opening_crawl))
-            .catch(() => setOpeningCrawl('Error on fetch opening crawl'))
+        const mainText = sessionStorage.getItem("mainText");
+
+        if (mainText) {
+            setOpeningCrawl(mainText);
+        } else {
+
+            const episode = Math.floor(Math.random() * 6) + 1;
+            fetch(`${baseUrl}/v1/films/${episode}`)
+                .then(response => response.json())
+                .then(data => {
+                    setOpeningCrawl(data.opening_crawl);
+                    sessionStorage.setItem("mainText", data.opening_crawl);
+                })
+                .catch(() => setOpeningCrawl('Error on fetch opening crawl'))
+        }
     }, []);
 
     if(openingCrawl) {

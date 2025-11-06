@@ -1,6 +1,27 @@
 import styles from "../CSS/styles.module.css";
+import {useEffect, useState} from "react";
+import {baseUrl, periodMonth} from "../utils/constants.js";
 
-const AboutMe = ({lukeInfo}) => {
+const AboutMe = () => {
+    const [lukeInfo, setLukeInfo] = useState(null);
+
+    useEffect(() => {
+        const mainHero = JSON.parse(localStorage.getItem("mainHero"));
+        if(mainHero && ((Date.now() - mainHero.timestamp) < periodMonth)) {
+            setLukeInfo(mainHero.payload);
+        } else {
+            fetch(`${baseUrl}/v1/peoples/1`)
+                .then(response => response.json())
+                .then(data => {
+                    setLukeInfo(data);
+                    localStorage.setItem("mainHero", JSON.stringify({
+                        payload: data,
+                        timestamp: Date.now()
+                    }));
+                })
+                .catch(error => console.error(error));
+        }
+    }, []);
 
     if (!lukeInfo) {
         return (
