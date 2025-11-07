@@ -7,7 +7,7 @@ import {navItems} from "./utils/constants.js";
 function App() {
     const [page, setPage] = useState(navItems[0]);
 
-    return <div className="container-fluid">
+    return <div className="mx-2">
         <Header changePage={setPage}/>
         <Main page={page}/>
         <Footer/>

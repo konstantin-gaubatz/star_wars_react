@@ -26,7 +26,7 @@ function MainText() {
     if(openingCrawl) {
 
         return (
-            <p className={`${styles.farGalaxy} fs-2`}>
+            <p className={`${styles.farGalaxy} tracking-[0.2em] leading-12 text-4xl`}>
                 {openingCrawl}
             </p>
         );

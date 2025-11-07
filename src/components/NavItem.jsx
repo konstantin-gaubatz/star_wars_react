@@ -1,6 +1,6 @@
 const NavItem = ({title, changePage}) => {
     return (
-        <li onClick={()=> changePage(title)} className="nav-item btn btn-danger border border-warning">{title}</li>
+        <div onClick={()=> changePage(title)} className="bg-red border-main border-1 px-2 rounded-md cursor-pointer hover:bg-red-800 hover:text-white active:scale-110">{title}</div>
     );
 };
 

@@ -4,7 +4,7 @@ import MainText from "./MainText.jsx";
 
 const Home = () => {
     return (
-        <main className="clearfix mb-2">
+        <main className="my-2">
             <MainHeroImg/>
             <HeroTeam/>
             <MainText/>

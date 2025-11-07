@@ -1,7 +1,7 @@
 import styles from '../CSS/styles.module.css';
 
 const Friend = ({picSrc, position}) => {
-    let friendStyles = `${styles.heroTeamImg} col-sm-4 p1`;
+    let friendStyles = `${styles.heroTeamImg} w-full`;
 
     if (position === 7) {
         friendStyles += ` ${styles.roundBotLeft}`

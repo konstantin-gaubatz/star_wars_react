@@ -3,7 +3,7 @@ import FooterButton from "./FooterButton.jsx";
 
 function Footer() {
     return (
-        <footer className="rounded-bottom-5 d-flex justify-content-center gap-3 align-items-center">
+        <footer className="clear-both rounded-b-3xl h-20 bg-gray flex items-center justify-center gap-3">
             {footerButtons.map(item => <FooterButton buttonTitle={item} key={item}/>)}
         </footer>
     );
