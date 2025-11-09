@@ -33,8 +33,8 @@ function MainText() {
     } else {
 
         return (
-            <p className={`${styles.farGalaxy} fs-2`}>
-                <span className={'spinner-border'}></span>
+            <p className={`${styles.farGalaxy} text-4xl`}>
+                <span className='w-12 h-12 border-12 border-main border-t-black rounded-full animate-spin inline-block'></span>
                 Loading...
             </p>
         );

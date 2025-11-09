@@ -3,12 +3,15 @@ import Footer from "./components/Footer.jsx";
 import Main from "./components/Main.jsx";
 import {useState} from "react";
 import {navItems} from "./utils/constants.js";
+import {SetPageContext} from "./utils/context.js";
 
 function App() {
     const [page, setPage] = useState(navItems[0]);
 
     return <div className="mx-2">
-        <Header changePage={setPage}/>
+        <SetPageContext value={setPage}>
+        <Header/>
+        </SetPageContext>
         <Main page={page}/>
         <Footer/>
     </div>
