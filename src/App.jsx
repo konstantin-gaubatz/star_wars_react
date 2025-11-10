@@ -8,7 +8,7 @@ import {SetPageContext} from "./utils/context.js";
 function App() {
     const [page, setPage] = useState(navItems[0]);
 
-    return <div className="mx-2">
+    return <div className="flex flex-col min-h-screen mx-2">
         <SetPageContext value={setPage}>
         <Header/>
         </SetPageContext>
